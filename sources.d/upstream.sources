@@ -1,0 +1,4 @@
+server time.cloudflare.com iburst nts
+server time.nist.gov iburst
+server 0.us.pool.ntp.org iburst
+server 1.us.pool.ntp.org iburst

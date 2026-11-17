@@ -1,0 +1,4 @@
+*
+!chrony.conf
+!chrony.d/
+!sources.d/

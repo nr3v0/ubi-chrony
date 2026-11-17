@@ -1,0 +1,25 @@
+[Unit]
+Description=Podman chrony.service (NTP/NTS-client time server)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Restart=always
+
+[Container]
+AutoUpdate=registry
+ContainerName=chrony
+Image=registry.example.com/ubi-chrony:latest
+Pull=always
+# Serves time to the LAN with chronyd -x (never adjusts the host clock),
+# so no SYS_TIME capability or privileged mode is needed.
+PublishPort=123:123/udp
+# Serving policy (allow lines) - general chrony.d fragments
+Volume=/opt/chrony/chrony.d:/etc/chrony.d:ro,Z
+# Upstream sources - edit, then: podman exec chrony chronyc -h /run/chrony/chronyd.sock reload sources
+Volume=/opt/chrony/sources.d:/etc/chrony/sources.d:ro,Z
+# Drift file and NTS cookies (named volume keeps chrony:chrony ownership from the image)
+Volume=chrony-data:/var/lib/chrony
+
+[Install]
+WantedBy=multi-user.target default.target
