@@ -20,7 +20,7 @@ serves time:
 | `confdir /etc/chrony.d` | General drop-in fragments (serving policy, logging, …) |
 | `cmdport 0` | Turns off the UDP command port (323). `chronyc` still works through the Unix socket |
 | `bindcmdaddress /run/chrony/chronyd.sock` | Path of that Unix socket |
-| `pidfile /run/chrony/chronyd.pid` | Runtime files in a directory the `chrony` user owns |
+| `pidfile /dev/shm/chronyd.pid` | On a tmpfs that is fresh on every container start. In `/run/chrony` a leftover `1` from an unclean stop blocks the next in-place restart |
 | `ntsdumpdir /var/lib/chrony` | Keeps NTS cookies across restarts, so no new NTS-KE handshake every time |
 | `driftfile /var/lib/chrony/drift` | Keeps the frequency estimate so the server converges quickly after a restart |
 | `#allow ...` | **Commented out.** The serving policy comes from `/etc/chrony.d` |

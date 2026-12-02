@@ -132,6 +132,7 @@ Also look for scheduled jobs that set the system clock from the RTC (for example
 | All sources `^?` with `Reach 0` | Outbound 123/udp blocked, or DNS isn't working inside the container |
 | Cloudflare `Cook 0` / `NAK` | Outbound 4460/tcp blocked, or a TLS trust problem (see [configuration.md](configuration.md#nts)) |
 | `Backward time jump detected!`, offsets of seconds | Something else is stepping the host clock (see the section above) |
+| Restart loop: `Another chronyd may already be running (pid=1)` | Image older than the `/dev/shm` PID-file fix, restarted in place (e.g. `docker start`) after an unclean stop. Recreate the container, then update the image |
 | `reload sources` has no effect | Wrong extension (must be `.sources`), a non-source directive, or a missing final newline |
 | `is-enabled` prints `generated` | Normal for Quadlets. `[Install] WantedBy=` starts it at boot |
 
